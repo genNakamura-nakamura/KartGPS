@@ -24,8 +24,8 @@ Android の [RaceChrono](https://racechrono.com/) に外部GPSとして接続し
 | ESP32-DevKitC（ESP32-WROOM-32E / 32UE） | **無印ESP32が必須**。C3 / S3 / C6 / H2 は Bluetooth Classic 非対応なので不可。32UE は別途 2.4GHz の IPEX アンテナが必要 |
 | Beitian BN-220（u-blox M8030） | BN-180 / BN-280 / BN-880 など u-blox M8 系なら同様に動作するはず |
 | SH1.0 4ピン ⇔ デュポン（メス）ケーブル | GPS に付属していればそれでOK |
-| データ通信対応の microUSB ケーブル | 充電専用ケーブルでは書き込めない |
-| モバイルバッテリー | 走行中の電源 |
+| データ通信対応の microUSB ケーブル | 充電専用ケーブルでは書き込めない daisoで購入 |
+| モバイルバッテリー | 走行中の電源 daisoで購入 |
 | Android スマホ ＋ RaceChrono | iOSでの利用は試してません |
 
 ## 配線
