@@ -26,7 +26,7 @@ Android の [RaceChrono](https://racechrono.com/) に外部GPSとして接続し
 | SH1.0 4ピン ⇔ デュポン（メス）ケーブル | GPS に付属していればそれでOK |
 | データ通信対応の microUSB ケーブル | 充電専用ケーブルでは書き込めない |
 | モバイルバッテリー | 走行中の電源 |
-| Android スマホ ＋ RaceChrono Pro | 外部GPSの利用には Pro 版が必要 |
+| Android スマホ ＋ RaceChrono | iOSでの利用は試してません |
 
 ## 配線
 
