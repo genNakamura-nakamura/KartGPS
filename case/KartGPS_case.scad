@@ -176,7 +176,7 @@ module lid_installed() {   // 取り付けた向き（z=0がフタの裏）
   }
 }
 
-module lid() { translate([0, 0, LID]) mirror([0, 0, 1]) lid_installed(); }          // 印刷向き：外側の面が下
+module lid() { translate([0, OY, LID]) rotate([180, 0, 0]) lid_installed(); }   // 印刷向き：外側の面が下（X軸まわりに180°回転。ミラーではない）
 
 if (part == "base") base();
 else if (part == "lid") lid();
