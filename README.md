@@ -12,7 +12,8 @@ Android の [RaceChrono](https://racechrono.com/) に外部GPSとして接続し
   - 更新レート 1〜10Hz（初期値 10Hz）
   - Dynamic Model: Automotive
   - NMEA 出力は GGA / RMC のみ（Bluetooth の帯域を節約）
-  - 使用する衛星の組み合わせを選択可能（初期値：GPS＋みちびき＋BeiDou）
+  - 使用する衛星の組み合わせを選択可能（初期値：GPS＋みちびき＋GLONASS＋Galileo）
+  - NMEA の衛星番号を拡張にして、みちびき・BeiDou も GGA の衛星数に数える
   - SBAS を日本の MSAS 専用に設定（任意）
 - 設定が失敗したら最大3回やり直し、実測の更新レートをシリアルモニタに表示
 - Bluetooth Classic（SPP）で送信するので、RaceChrono からは普通の外部GPSとして見える
@@ -54,7 +55,7 @@ Android の [RaceChrono](https://racechrono.com/) に外部GPSとして接続し
 シリアルモニタ（115200bps）に次のように出れば成功です。
 
 ```
-Setting: 10 Hz, GNSS_MODE 4, MSAS ON
+Setting: 10 Hz, GNSS_MODE 6, MSAS ON
 GPS config try 1...
 GPS config OK (115200bps)
 RMC rate: 10 Hz
@@ -69,7 +70,7 @@ $GNGGA,...
 
 ```cpp
 const int  RATE_HZ   = 10;    // 更新レート：1〜10
-const int  GNSS_MODE = 4;     // 使う衛星の組み合わせ
+const int  GNSS_MODE = 6;     // 使う衛星の組み合わせ
 const bool USE_MSAS  = true;  // SBASをMSAS専用にする
 ```
 
@@ -78,9 +79,9 @@ const bool USE_MSAS  = true;  // SBASをMSAS専用にする
 | 1 | GPS＋みちびき（一番軽い） |
 | 2 | GPS＋みちびき＋GLONASS（BN-220 工場出荷時と同じ） |
 | 3 | GPS＋みちびき＋Galileo |
-| 4 | GPS＋みちびき＋BeiDou（日本でのおすすめ） |
+| 4 | GPS＋みちびき＋BeiDou |
 | 5 | GPS＋みちびき＋Galileo＋BeiDou |
-| 6 | GPS＋みちびき＋GLONASS＋Galileo |
+| 6 | GPS＋みちびき＋GLONASS＋Galileo（おすすめ。実測で使用衛星数が一番多い） |
 
 u-blox M8 は GLONASS と BeiDou を同時に使えません。衛星の種類を増やすと更新レートが落ちる場合があるので、シリアルモニタの `RMC rate` で確認してください。
 
