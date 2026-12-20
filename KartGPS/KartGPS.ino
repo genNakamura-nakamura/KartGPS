@@ -17,15 +17,15 @@
 
 // ===== 設定（ここだけ変えればOK） =====
 const int  RATE_HZ   = 10;    // 更新レート：1〜10
-const int  GNSS_MODE = 4;     // 使う衛星の組み合わせ（下の表から選ぶ）
+const int  GNSS_MODE = 6;     // 使う衛星の組み合わせ（下の表から選ぶ）
 const bool USE_MSAS  = true;  // SBASを日本のMSAS（PRN129/137）専用にする
 // GNSS_MODE
 // 1: GPS＋みちびき（一番軽い）
 // 2: GPS＋みちびき＋GLONASS（BN-220の工場出荷時と同じ）
 // 3: GPS＋みちびき＋Galileo
-// 4: GPS＋みちびき＋BeiDou（日本でのおすすめ）
+// 4: GPS＋みちびき＋BeiDou
 // 5: GPS＋みちびき＋Galileo＋BeiDou
-// 6: GPS＋みちびき＋GLONASS＋Galileo
+// 6: GPS＋みちびき＋GLONASS＋Galileo（実測で衛星数が一番多い・おすすめ）
 // ※ u-blox M8 は GLONASS と BeiDou を同時に使えません
 // ======================================
 
@@ -114,7 +114,16 @@ void configureGPS() {
   nav5[0] = 0x01; nav5[2] = 4;
   sendUBX(0x06, 0x24, nav5, sizeof(nav5)); delay(100);
 
-  // 5) GLL, GSA, GSV, VTG を止めて、GGA と RMC だけ出す
+  // 5) NMEAの衛星番号を拡張にする（CFG-NMEA）
+  //    初期設定（NMEA 4.0 strict）ではみちびき・BeiDouを測位に使っても
+  //    GGAの衛星数に数えられず、RaceChronoに少なく表示されるため
+  const uint8_t nmea[20] = {0x00, 0x40, 0x00, 0x02, 0,0,0,0,
+                            0x01,                  // svNumbering: extended
+                            0x00, 0x00, 0x01,      // mainTalkerId / gsvTalkerId / version
+                            0,0,0,0,0,0,0,0};
+  sendUBX(0x06, 0x17, nmea, sizeof(nmea)); delay(100);
+
+  // 6) GLL, GSA, GSV, VTG を止めて、GGA と RMC だけ出す
   const uint8_t offIds[] = {0x01, 0x02, 0x03, 0x05};
   for (uint8_t mid : offIds) { uint8_t m[3] = {0xF0, mid, 0}; sendUBX(0x06, 0x01, m, 3); delay(50); }
   const uint8_t onIds[] = {0x00, 0x04};
